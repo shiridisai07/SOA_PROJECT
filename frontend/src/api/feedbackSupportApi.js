@@ -9,7 +9,8 @@ async function withGatewayFallback(method, path, data, params) {
     return res.data;
   } catch (err) {
     const status = err?.response?.status;
-    if (!err?.response || status === 404 || status === 502 || status === 503) {
+    const isLocalhost = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (isLocalhost && (!err?.response || status === 404 || status === 502 || status === 503)) {
       const directRes = await axios.request({
         method,
         url: `${DIRECT_FEEDBACK_SUPPORT_URL}${path}`,

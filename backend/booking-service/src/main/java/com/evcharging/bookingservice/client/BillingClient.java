@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.evcharging.bookingservice.dto.BillDTO;
 import com.evcharging.bookingservice.dto.GenerateBillRequest;
 
-@FeignClient(name = "billing-service")
+@FeignClient(name = "billing-service", url = "${BILLING_SERVICE_URL:}")
 public interface BillingClient {
 
     @PostMapping("/api/billing/generate")

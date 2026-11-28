@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.evcharging.bookingservice.dto.UserDTO;
 
-@FeignClient(name = "user-service")
+@FeignClient(name = "user-service", url = "${USER_SERVICE_URL:}")
 public interface UserClient {
 
     @GetMapping("/api/users/{id}")

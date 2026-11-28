@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import com.evcharging.bookingservice.dto.PowerAllocationRequest;
 import com.evcharging.bookingservice.dto.StationDTO;
 
-@FeignClient(name = "station-service")
+@FeignClient(name = "station-service", url = "${STATION_SERVICE_URL:}")
 public interface StationClient {
 
     // Get station details by ID
