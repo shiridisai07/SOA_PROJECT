@@ -1,5 +1,6 @@
 package com.evcharging.apigateway.config;
 
+import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.removeRequestHeader;
 import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.uri;
 import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
 import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
@@ -36,30 +37,37 @@ public class GatewayRoutesConfig {
     public RouterFunction<ServerResponse> customGatewayRoutes() {
         return route("user-service")
                 .route(path("/api/users/**"), http())
+                .before(removeRequestHeader("Host"))
                 .before(uri(userServiceUrl))
                 .build()
                 .and(route("station-service")
                         .route(path("/api/stations/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(stationServiceUrl))
                         .build())
                 .and(route("booking-service")
                         .route(path("/api/bookings/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(bookingServiceUrl))
                         .build())
                 .and(route("billing-service")
                         .route(path("/api/billing/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(billingServiceUrl))
                         .build())
                 .and(route("reservation-service")
                         .route(path("/api/reservations/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(reservationServiceUrl))
                         .build())
                 .and(route("feedback-support-service-feedback")
                         .route(path("/api/feedback/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(feedbackSupportServiceUrl))
                         .build())
                 .and(route("feedback-support-service-support")
                         .route(path("/api/support/**"), http())
+                        .before(removeRequestHeader("Host"))
                         .before(uri(feedbackSupportServiceUrl))
                         .build());
     }
