@@ -47,8 +47,7 @@ export const checkGatewayHealth = async () => {
     const latencyMs = Math.round(performance.now() - start);
     if (err.response) {
       const status = err.response.status;
-      // 502/503/504 means Render proxy or upstream microservice is still waking up
-      if (status >= 502 && status <= 504) {
+      if (status >= 500) {
         return { online: false, waking: true, status, latencyMs, service: 'api-gateway' };
       }
       return { online: true, status, latencyMs, service: 'api-gateway' };

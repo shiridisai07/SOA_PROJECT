@@ -193,9 +193,10 @@ export const AuthProvider = ({ children }) => {
 
     } catch (backendErr) {
       const status = backendErr.response?.status;
-      const isGatewayUnavailable = !backendErr.response || status === 502 || status === 503 || status === 504;
+      const isGatewayUnavailable = !backendErr.response || status >= 500;
+      const isDefaultDemoUser = DEFAULT_USERS.some((u) => u.email.toLowerCase() === trimmedEmail);
 
-      if (!isGatewayUnavailable && backendErr.response) {
+      if (!isGatewayUnavailable && backendErr.response && !(status === 404 && isDefaultDemoUser)) {
         const errorMsg =
           backendErr.response.data?.message ||
           backendErr.response.data?.error ||
@@ -203,7 +204,7 @@ export const AuthProvider = ({ children }) => {
         throw new Error(errorMsg);
       }
 
-      // Gateway/User Service is waking up (502/503/504) or offline: check local registry
+      // Gateway/User Service unavailable (>= 500 / network) or demo user not yet seeded on backend
       setIsLiveBackend(false);
       const localMatch = registeredUsers.find(
         (u) => u.email.toLowerCase() === trimmedEmail
@@ -259,7 +260,7 @@ export const AuthProvider = ({ children }) => {
 
     } catch (err) {
       const status = err.response?.status;
-      const isGatewayUnavailable = !err.response || status === 502 || status === 503 || status === 504;
+      const isGatewayUnavailable = !err.response || status >= 500;
 
       if (!isGatewayUnavailable && err.response) {
         const errorMsg =

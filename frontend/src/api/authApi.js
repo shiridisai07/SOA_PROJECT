@@ -6,7 +6,7 @@ const DIRECT_USER_SERVICE_URL = 'https://chargeflow-user.onrender.com';
 
 const isTransientGatewayFailure = (err) => {
   const status = err?.response?.status;
-  return !err?.response || status === 502 || status === 503 || status === 504;
+  return !err?.response || status >= 500;
 };
 
 const requestWithFallback = async (method, path, data) => {
