@@ -75,10 +75,10 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Run initial check and refresh every 10 seconds
+  // Run initial check and refresh every 60 seconds
   useEffect(() => {
     checkBackendStatus();
-    const interval = setInterval(checkBackendStatus, 10000);
+    const interval = setInterval(checkBackendStatus, 60000);
     return () => clearInterval(interval);
   }, []);
 
@@ -192,9 +192,10 @@ export const AuthProvider = ({ children }) => {
       return { success: true, user: loggedUser, isLive: true };
 
     } catch (backendErr) {
-      // If backend responded with an HTTP status code (e.g. 400, 401, 403, 404, 500),
-      // the backend IS running, but credentials were invalid or rejected by User Service
-      if (backendErr.response) {
+      const status = backendErr.response?.status;
+      const isGatewayUnavailable = !backendErr.response || status === 502 || status === 503 || status === 504;
+
+      if (!isGatewayUnavailable && backendErr.response) {
         const errorMsg =
           backendErr.response.data?.message ||
           backendErr.response.data?.error ||
@@ -202,10 +203,23 @@ export const AuthProvider = ({ children }) => {
         throw new Error(errorMsg);
       }
 
-      // Backend server did NOT start or is unreachable
+      // Gateway/User Service is waking up (502/503/504) or offline: check local registry
       setIsLiveBackend(false);
+      const localMatch = registeredUsers.find(
+        (u) => u.email.toLowerCase() === trimmedEmail
+      );
+      if (localMatch) {
+        if (localMatch.password && localMatch.password !== password) {
+          throw new Error('Incorrect password. Please verify your credentials.');
+        }
+        const fallbackUser = { ...localMatch };
+        setUser(fallbackUser);
+        setToken(`jwt-${fallbackUser.id}-offline`);
+        return { success: true, user: fallbackUser, isLive: false };
+      }
+
       throw new Error(
-        'Backend Server Offline: Cannot reach API Gateway at http://localhost:8080. You cannot sign in until the Spring Boot microservices (Eureka Server, API Gateway, and User Service) are running.'
+        'Cloud backend is waking up on Render. Please wait 20 seconds and click Sign In again, or use Demo Quick Fill.'
       );
     }
   };
@@ -244,7 +258,10 @@ export const AuthProvider = ({ children }) => {
       return { success: true, user: newUser, isLive: true };
 
     } catch (err) {
-      if (err.response) {
+      const status = err.response?.status;
+      const isGatewayUnavailable = !err.response || status === 502 || status === 503 || status === 504;
+
+      if (!isGatewayUnavailable && err.response) {
         const errorMsg =
           err.response.data?.message ||
           err.response.data?.error ||
@@ -252,11 +269,27 @@ export const AuthProvider = ({ children }) => {
         throw new Error(errorMsg);
       }
 
-      // Backend is offline — do NOT allow fake offline registration
+      // Gateway/User Service is waking up (502/503/504) or offline: register locally so user isn't blocked
       setIsLiveBackend(false);
-      throw new Error(
-        'Backend Server Offline: Cannot reach API Gateway at http://localhost:8080. You cannot register until the Spring Boot backend microservices are started in Eclipse/STS.'
-      );
+      const existing = registeredUsers.find((u) => u.email.toLowerCase() === trimmedEmail);
+      if (existing) {
+        throw new Error('An account with this email already exists. Please sign in instead.');
+      }
+
+      const fallbackUser = {
+        id: Date.now(),
+        name: userData.name,
+        email: trimmedEmail,
+        phone: userData.phone || '',
+        role: userData.role || 'ROLE_CUSTOMER',
+        vehicle: userData.vehicle || (userData.role === 'ROLE_ADMIN' ? 'Grid Telemetry Hub' : 'Tesla Model 3'),
+        password: userData.password,
+      };
+
+      setRegisteredUsers((prev) => [...prev, fallbackUser]);
+      setUser(fallbackUser);
+      setToken(`jwt-${fallbackUser.id}-offline`);
+      return { success: true, user: fallbackUser, isLive: false };
     }
   };
 

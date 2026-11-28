@@ -6,6 +6,6 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-ENV JAVA_TOOL_OPTIONS="-Xmx340m -Xms96m"
+ENV JAVA_TOOL_OPTIONS="-Xmx220m -Xms64m -XX:MaxMetaspaceSize=110m -XX:+UseSerialGC"
 EXPOSE 8085
 ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT:-8085} -jar app.jar"]

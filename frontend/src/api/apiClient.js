@@ -28,9 +28,10 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Check if error response has a message from Spring Boot backend
-    const message = error.response?.data?.message || error.response?.data?.error || error.message;
-    console.warn(`[VoltGrid API Error]: ${error.config?.url} -> ${message}`);
+    if (!error.config?.suppressErrorLog) {
+      const message = error.response?.data?.message || error.response?.data?.error || error.message;
+      console.warn(`[VoltGrid API Error]: ${error.config?.url} -> ${message}`);
+    }
     return Promise.reject(error);
   }
 );
@@ -39,14 +40,18 @@ apiClient.interceptors.response.use(
 export const checkGatewayHealth = async () => {
   const start = performance.now();
   try {
-    const res = await apiClient.get('/api/users', { timeout: 3000 });
+    const res = await apiClient.get('/api/users', { timeout: 15000, suppressErrorLog: true });
     const latencyMs = Math.round(performance.now() - start);
     return { online: true, status: res.status, latencyMs, service: 'user-service' };
   } catch (err) {
     const latencyMs = Math.round(performance.now() - start);
     if (err.response) {
-      // Gateway is running and responded with HTTP status
-      return { online: true, status: err.response.status, latencyMs, service: 'api-gateway' };
+      const status = err.response.status;
+      // 502/503/504 means Render proxy or upstream microservice is still waking up
+      if (status >= 502 && status <= 504) {
+        return { online: false, waking: true, status, latencyMs, service: 'api-gateway' };
+      }
+      return { online: true, status, latencyMs, service: 'api-gateway' };
     }
     // Connection refused / Network error (backend server is not running)
     return { online: false, error: err.message || 'Connection refused', latencyMs };
