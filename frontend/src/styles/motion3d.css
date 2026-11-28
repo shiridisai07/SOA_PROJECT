@@ -1,0 +1,238 @@
+/* ==========================================================================
+   VOLT.GRID 3D Motion, Perspective Depth & Micro-Interactions
+   GPU-composited (transform / opacity / filter) + prefers-reduced-motion safe
+   ========================================================================== */
+
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbitDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, 28px, 0) scale(1.08); }
+}
+
+@keyframes orbitDriftReverse {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-44px, 32px, 0) scale(1.06); }
+}
+
+@keyframes float3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 10px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 18px, -24px) rotateX(3deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes toastProgress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(8px, -18px, 0) scale(1.15);
+  }
+}
+
+.spin {
+  animation: orbitSpin 0.9s linear infinite;
+}
+
+.orbit-slow {
+  animation: orbitSpin 26s linear infinite;
+}
+
+.orbit-reverse {
+  animation: orbitSpinReverse 18s linear infinite;
+}
+
+.pulse-slow {
+  animation: pulseRing 2.1s infinite ease-in-out;
+}
+
+.floating-element,
+.float-3d {
+  animation: float3D 5.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* === 3D Perspective Card & Tilt === */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+  will-change: transform;
+}
+
+.card-3d:hover {
+  box-shadow: var(--shadow-3d), 0 0 0 1px var(--primary-border);
+}
+
+.card-3d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.12),
+    transparent 65%
+  );
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.card-3d:hover .card-3d-sheen {
+  opacity: 1;
+}
+
+/* === Animated Gradient Border Accent === */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary-border), var(--secondary-border), var(--accent-border));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* === Scroll Reveal & Staggered Grids === */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.stagger-grid > * {
+  animation: pageEntrance var(--dur-slow) var(--ease-out) backwards;
+}
+.stagger-grid > *:nth-child(1) { animation-delay: 40ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 90ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 190ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 290ms; }
+
+/* === Floating Particles Layer === */
+.particles-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle-dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary-bright);
+  box-shadow: 0 0 12px var(--primary-bright);
+  animation: particleFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .card-3d {
+    transform: none !important;
+  }
+}

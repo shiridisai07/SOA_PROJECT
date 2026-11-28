@@ -1,0 +1,75 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        mvc:
+          routes:
+            - id: user-service-route
+              uri: http://localhost:8081
+              predicates:
+                - Path=/api/users/**
+            - id: station-service-route
+              uri: http://localhost:8082
+              predicates:
+                - Path=/api/stations/**
+            - id: booking-service-route
+              uri: http://localhost:8083
+              predicates:
+                - Path=/api/bookings/**
+            - id: billing-service-route
+              uri: http://localhost:8084
+              predicates:
+                - Path=/api/billing/**
+            - id: reservation-service-route
+              uri: http://localhost:8085
+              predicates:
+                - Path=/api/reservations/**
+            - id: feedback-service-route
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/feedback/**
+            - id: support-service-route
+              uri: http://localhost:8086
+              predicates:
+                - Path=/api/support/**
+      routes:
+        - id: user-service-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/users/**
+        - id: station-service-route
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/stations/**
+        - id: booking-service-route
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/bookings/**
+        - id: billing-service-route
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/billing/**
+        - id: reservation-service-route
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/reservations/**
+        - id: feedback-service-route
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/feedback/**
+        - id: support-service-route
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/support/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true

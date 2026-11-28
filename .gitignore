@@ -1,0 +1,25 @@
+# Dependencies & build artifacts
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+**/dist/
+
+# IDE & metadata
+.metadata/
+.settings/
+.classpath
+.project
+**/.settings/
+**/.classpath
+**/.project
+
+# Runtime local H2 DB files & archives
+data/
+**/data/
+*.mv.db
+*.trace.db
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,206 @@
+### ==============================================================================
+### VOLTGRID DISTRIBUTED EV CHARGING & GRID LOAD BALANCING PLATFORM (PS048)
+### REST Client Test Suite (Via API Gateway: http://localhost:8080)
+### ==============================================================================
+
+@baseUrl = http://localhost:8080
+@eurekaUrl = http://localhost:8761
+
+### ------------------------------------------------------------------------------
+### 0. Check Eureka Discovery Dashboard
+### ------------------------------------------------------------------------------
+GET http://localhost:8761/
+Accept: text/html
+
+
+### ==============================================================================
+### 1. USER SERVICE (Authentication & Registration)
+### ==============================================================================
+
+### 1.1 Register Driver / Customer
+# @name registerCustomer
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Alex Driver",
+  "email": "alex.driver@voltgrid.com",
+  "password": "password123",
+  "phone": "+1-555-0199",
+  "role": "ROLE_CUSTOMER"
+}
+
+### 1.2 Register Station Admin / Operator
+# @name registerAdmin
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Sarah Grid Admin",
+  "email": "sarah.admin@voltgrid.com",
+  "password": "adminpassword123",
+  "phone": "+1-555-0188",
+  "role": "ROLE_ADMIN"
+}
+
+### 1.3 User Login (Generates JWT Token)
+# @name loginUser
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "alex.driver@voltgrid.com",
+  "password": "password123"
+}
+
+### Store Token (Copy from login response if using standard client)
+@authToken = {{loginUser.response.body.token}}
+
+### 1.4 Get All Users
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{authToken}}
+
+### 1.5 Get User by ID
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{authToken}}
+
+
+### ==============================================================================
+### 2. STATION SERVICE (Charging Stations & Grid Capacity)
+### ==============================================================================
+
+### 2.1 Add Charging Station #1 (Downtown Fast Hub)
+# @name createStation1
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "stationName": "VoltGrid Metro Hub #1",
+  "location": "Downtown Central, Bay Area",
+  "totalChargers": 4,
+  "availableChargers": 4,
+  "status": "ACTIVE",
+  "maxPowerCapacityKw": 150.0,
+  "currentLoadKw": 0.0,
+  "pricePerKwh": 0.28,
+  "chargerType": "DC_FAST"
+}
+
+### 2.2 Add Charging Station #2 (Highway AC Station)
+# @name createStation2
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "stationName": "VoltGrid Express Station #2",
+  "location": "Highway 101, Exit 24",
+  "totalChargers": 6,
+  "availableChargers": 6,
+  "status": "ACTIVE",
+  "maxPowerCapacityKw": 120.0,
+  "currentLoadKw": 0.0,
+  "pricePerKwh": 0.22,
+  "chargerType": "AC_LEVEL_2"
+}
+
+### 2.3 Get All Charging Stations
+GET {{baseUrl}}/api/stations
+
+### 2.4 Get Station by ID
+GET {{baseUrl}}/api/stations/1
+
+### 2.5 Update Station Details (e.g. adjust tariff rate)
+PUT {{baseUrl}}/api/stations/1
+Content-Type: application/json
+
+{
+  "stationName": "VoltGrid Metro Hub #1 - Supercharger",
+  "location": "Downtown Central, Bay Area",
+  "totalChargers": 4,
+  "availableChargers": 4,
+  "status": "ACTIVE",
+  "maxPowerCapacityKw": 150.0,
+  "currentLoadKw": 0.0,
+  "pricePerKwh": 0.30,
+  "chargerType": "DC_FAST"
+}
+
+### 2.6 Check / Test Grid Power Allocation Direct Endpoint
+POST {{baseUrl}}/api/stations/1/allocate-power
+Content-Type: application/json
+
+{
+  "powerKw": 50.0
+}
+
+### 2.7 Check / Test Grid Power Release Direct Endpoint
+POST {{baseUrl}}/api/stations/1/release-power
+Content-Type: application/json
+
+{
+  "powerKw": 50.0
+}
+
+
+### ==============================================================================
+### 3. BOOKING / CHARGING SESSION LIFECYCLE (Plug-In, Telemetry, Unplug)
+### ==============================================================================
+
+### 3.1 Reserve a Charging Slot (Allocates Power & Slot Atomically)
+# @name reserveSlot
+POST {{baseUrl}}/api/bookings/reserve
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "stationId": 1,
+  "requestedPowerKw": 50.0
+}
+
+### 3.2 Vehicle Plug-In Event (Transitions to CHARGING)
+POST {{baseUrl}}/api/bookings/1/plug-in
+
+### 3.3 Real-Time Energy Telemetry Stream (Live kWh, kW, and Battery SoC %)
+PUT {{baseUrl}}/api/bookings/1/telemetry
+Content-Type: application/json
+
+{
+  "energyConsumedKwh": 32.5,
+  "currentChargingRateKw": 49.1,
+  "batterySoCPercentage": 80.0
+}
+
+### 3.4 Get Active Charging Sessions
+GET {{baseUrl}}/api/bookings/active
+
+### 3.5 Get Session Details by ID
+GET {{baseUrl}}/api/bookings/1
+
+### 3.6 Vehicle Unplug / Stop Session (Auto Releases Grid Power & Triggers Dynamic Billing)
+POST {{baseUrl}}/api/bookings/1/stop
+
+
+### ==============================================================================
+### 4. DYNAMIC SESSION BILLING SERVICE
+### ==============================================================================
+
+### 4.1 Get Generated Bill for Session #1
+GET {{baseUrl}}/api/billing/session/1
+
+### 4.2 Get All Bills for User #1
+GET {{baseUrl}}/api/billing/user/1
+
+### 4.3 Get Bill by ID
+GET {{baseUrl}}/api/billing/1
+
+### 4.4 Pay Bill (Credit Card / UPI)
+POST {{baseUrl}}/api/billing/1/pay
+Content-Type: application/json
+
+{
+  "paymentMethod": "CREDIT_CARD",
+  "amount": 9.75
+}
+
+### 4.5 Get All Bills (Admin View)
+GET {{baseUrl}}/api/billing

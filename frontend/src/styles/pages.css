@@ -1,0 +1,377 @@
+/* ==========================================================================
+   ChargeFlow — New SaaS Page Layouts (Split Hero, Bento Grid, Tabbed Studio)
+   ========================================================================== */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.page-header-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  margin-top: 6px;
+  max-width: 660px;
+}
+
+/* === Editorial Split Hero with Layered Color & Atmospheric 3D Stage === */
+.cf-hero-section {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: var(--space-10);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--primary-border);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 88% 22%, rgba(249, 115, 22, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 52% 95%, rgba(14, 165, 233, 0.14) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(239, 246, 255, 0.88) 55%, rgba(255, 247, 237, 0.88) 100%);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+.cf-hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/hero-hub-3d.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cf-hero-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="dark"] .cf-hero-section {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 88% 22%, rgba(251, 146, 60, 0.2) 0%, transparent 48%),
+    radial-gradient(circle at 52% 95%, rgba(14, 165, 233, 0.18) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(17, 24, 39, 0.92) 100%);
+}
+
+[data-theme="dark"] .cf-hero-section::before {
+  opacity: 0.16;
+}
+
+.cf-hero-title {
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.cf-hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: var(--space-6);
+}
+
+.cf-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.cf-hero-visual-stage {
+  position: relative;
+  perspective: 1200px;
+}
+
+.cf-hero-frame {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface-elevated);
+  aspect-ratio: 4 / 3;
+}
+
+.cf-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cf-hero-float-card {
+  position: absolute;
+  bottom: -18px;
+  left: -18px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-3d);
+  min-width: 250px;
+  max-width: 290px;
+  z-index: 3;
+}
+
+.cf-hero-top-pill {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+}
+
+@media (max-width: 980px) {
+  .cf-hero-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-top: var(--space-2);
+  }
+  .cf-hero-float-card {
+    position: static;
+    margin-top: 14px;
+    max-width: 100%;
+  }
+}
+
+/* === Bento Overview Grid === */
+.cf-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-5);
+}
+
+.cf-bento-span-5 { grid-column: span 5; }
+.cf-bento-span-4 { grid-column: span 4; }
+.cf-bento-span-3 { grid-column: span 3; }
+.cf-bento-span-6 { grid-column: span 6; }
+
+@media (max-width: 1080px) {
+  .cf-bento-span-5,
+  .cf-bento-span-4,
+  .cf-bento-span-3,
+  .cf-bento-span-6 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .cf-bento-span-5,
+  .cf-bento-span-4,
+  .cf-bento-span-3,
+  .cf-bento-span-6 {
+    grid-column: span 12;
+  }
+}
+
+/* === Theme-Native Tool Panel (Replaces Old Dark Box Containers) === */
+.feature-dark-panel,
+.cf-studio-panel {
+  background: var(--card-solid);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.cf-studio-header-banner {
+  background: linear-gradient(135deg, #101935 0%, #172554 55%, #1e1b4b 100%);
+  color: #f8fafc;
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+.cf-studio-header-banner h1,
+.cf-studio-header-banner h2,
+.cf-studio-header-banner h3 {
+  color: #ffffff;
+}
+.cf-studio-header-banner p {
+  color: #dbeafe;
+}
+
+@media (max-width: 640px) {
+  .feature-dark-panel,
+  .cf-studio-panel,
+  .cf-studio-header-banner {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* === Auth Split Screen === */
+.auth-wrapper {
+  max-width: 1100px;
+  margin: var(--space-6) auto;
+}
+
+.auth-split-grid,
+.auth-register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  min-height: 620px;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--card-solid);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-banner-side {
+  position: relative;
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 60%, #1e1b4b 100%);
+  padding: var(--space-10) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f8fafc;
+  overflow: hidden;
+}
+
+.auth-form-side {
+  padding: var(--space-10) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--card-solid);
+}
+
+.auth-role-card {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--dur-fast) var(--ease-out);
+  width: 100%;
+  color: var(--text-secondary);
+}
+.auth-role-card:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--primary-border);
+}
+.auth-role-card.active-volt {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--text-primary);
+}
+.auth-role-card.active-purple {
+  border: 2px solid var(--secondary);
+  background: var(--secondary-soft);
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .auth-split-grid,
+  .auth-register-grid { grid-template-columns: 1fr; min-height: auto; }
+  .auth-banner-side { display: none; }
+  .auth-form-side { padding: var(--space-6) var(--space-4); }
+}
+
+/* === Stations === */
+.stations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: var(--space-6);
+}
+
+.station-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+/* === Live Charge Telemetry === */
+.cockpit-telemetry-grid {
+  display: grid;
+  grid-template-columns: minmax(270px, 360px) 1fr;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+.cockpit-gauge-panel {
+  background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 100%);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.cockpit-metrics-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 860px) {
+  .cockpit-telemetry-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+@media (max-width: 540px) {
+  .cockpit-metrics-subgrid { grid-template-columns: 1fr; }
+}
+
+/* === Power Load Row === */
+.grid-load-station-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) 2fr minmax(210px, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.grid-load-station-row:hover {
+  border-color: var(--primary-border);
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (max-width: 920px) {
+  .grid-load-station-row { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-4); }
+}

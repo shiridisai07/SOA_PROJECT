@@ -1,0 +1,202 @@
+/* ==========================================================================
+   ChargeFlow — Cobalt Blue & Sunset Coral SaaS Design System
+   ========================================================================== */
+
+:root {
+  /* === Core Brand Palette (Crisp Light Default) === */
+  --primary: #2563eb;
+  --primary-bright: #3b82f6;
+  --primary-deep: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.1);
+  --primary-border: rgba(37, 99, 235, 0.28);
+
+  --secondary: #f97316;
+  --secondary-bright: #fb923c;
+  --secondary-deep: #ea580c;
+  --secondary-soft: rgba(249, 115, 22, 0.12);
+  --secondary-border: rgba(249, 115, 22, 0.3);
+
+  --accent: #0ea5e9;
+  --accent-bright: #38bdf8;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+  --accent-border: rgba(14, 165, 233, 0.3);
+
+  /* === Surfaces === */
+  --background: #f6f8fc;
+  --surface: #edf1f8;
+  --surface-elevated: #ffffff;
+  --surface-hover: #e6ecf7;
+  --card: rgba(255, 255, 255, 0.92);
+  --card-solid: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --input-bg: #f8fafd;
+  --input-bg-focus: #ffffff;
+  --overlay: rgba(15, 23, 42, 0.56);
+  --code-bg: #0f172a;
+
+  /* === Text & Contrast (WCAG AA+) === */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #5b6b82;
+  --text-on-primary: #ffffff;
+  --text-on-dark: #f8fafc;
+
+  /* === Borders === */
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-glow: rgba(37, 99, 235, 0.36);
+
+  /* === Semantic Status === */
+  --success: #059669;
+  --success-text: #047857;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+
+  --warning: #d97706;
+  --warning-text: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger: #e11d48;
+  --danger-text: #be123c;
+  --danger-bg: #fff1f2;
+  --danger-border: #fecdd3;
+
+  --info: #0284c7;
+  --info-text: #0369a1;
+  --info-bg: #f0f9ff;
+  --info-border: #bae6fd;
+
+  /* === Typography === */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* === Spacing & Layout === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 76px;
+  --topbar-height: 70px;
+  --container-max: 1400px;
+
+  /* === Radii === */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-pill: 9999px;
+
+  /* === Shadows & 3D Depth === */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 26px 56px -16px rgba(15, 23, 42, 0.16);
+  --shadow-3d: 0 22px 42px -12px rgba(37, 99, 235, 0.16), 0 4px 16px rgba(15, 23, 42, 0.06);
+  --glow-primary: 0 10px 26px -6px rgba(37, 99, 235, 0.36);
+  --glow-secondary: 0 10px 26px -6px rgba(249, 115, 22, 0.34);
+  --glow-accent: 0 10px 24px -6px rgba(14, 165, 233, 0.3);
+
+  /* === Z-index === */
+  --z-base: 1;
+  --z-sticky: 80;
+  --z-sidebar: 400;
+  --z-navbar: 500;
+  --z-dropdown: 650;
+  --z-modal: 1000;
+  --z-toast: 2000;
+
+  /* === Motion === */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 460ms;
+
+  --track-bg: #dde5f1;
+  --grid-dot: rgba(37, 99, 235, 0.12);
+  --scrollbar-track: #edf1f8;
+  --scrollbar-thumb: #c4cfdf;
+}
+
+/* ==========================================================================
+   Dark Theme — Midnight Slate & Electric Cobalt
+   ========================================================================== */
+[data-theme="dark"] {
+  --primary: #3b82f6;
+  --primary-bright: #60a5fa;
+  --primary-deep: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --primary-border: rgba(96, 165, 250, 0.35);
+
+  --secondary: #fb923c;
+  --secondary-bright: #fdba74;
+  --secondary-deep: #f97316;
+  --secondary-soft: rgba(251, 146, 60, 0.16);
+  --secondary-border: rgba(253, 186, 116, 0.34);
+
+  --accent: #38bdf8;
+  --accent-bright: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(125, 211, 252, 0.34);
+
+  --background: #090c15;
+  --surface: #111626;
+  --surface-elevated: #171e33;
+  --surface-hover: #1e2742;
+  --card: rgba(18, 24, 42, 0.84);
+  --card-solid: #12182a;
+  --glass: rgba(13, 18, 32, 0.78);
+  --glass-strong: rgba(10, 14, 25, 0.92);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-bg-focus: rgba(255, 255, 255, 0.09);
+  --overlay: rgba(3, 5, 12, 0.78);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-primary: #ffffff;
+
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --border-glow: rgba(96, 165, 250, 0.42);
+
+  --success-text: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --success-border: rgba(52, 211, 153, 0.34);
+
+  --warning-text: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.15);
+  --warning-border: rgba(251, 191, 36, 0.34);
+
+  --danger-text: #fda4af;
+  --danger-bg: rgba(244, 63, 94, 0.15);
+  --danger-border: rgba(251, 113, 133, 0.36);
+
+  --info-text: #7dd3fc;
+  --info-bg: rgba(56, 189, 248, 0.14);
+  --info-border: rgba(125, 211, 252, 0.34);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.7);
+  --shadow-3d: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  --glow-primary: 0 0 26px rgba(59, 130, 246, 0.32), 0 10px 24px -6px rgba(59, 130, 246, 0.34);
+  --glow-secondary: 0 0 24px rgba(251, 146, 60, 0.28);
+
+  --track-bg: rgba(148, 163, 184, 0.18);
+  --grid-dot: rgba(148, 163, 184, 0.14);
+  --scrollbar-track: #090c15;
+  --scrollbar-thumb: #24304d;
+}
